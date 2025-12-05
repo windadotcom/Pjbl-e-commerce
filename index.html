@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online - E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🛒 TokoKu</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Beranda</a></li>
+                <li><a href="#" onclick="showPage('products')">Produk</a></li>
+                <li><a href="#" onclick="showPage('about')">Tentang</a></li>
+                <li><a href="#" onclick="showPage('contact')">Kontak</a></li>
+                <li><a href="#" onclick="showPage('history')">Riwayat</a></li>
+            </ul>
+            <button class="cart-btn" onclick="toggleCart()">Keranjang (<span id="cart-count">0</span>)</button>
+        </nav>
+    </header>
+
+    <!-- Halaman Beranda -->
+    <div id="page-home" class="page active">
+        <div class="hero">
+            <h1>Selamat Datang di TokoKu</h1>
+            <p>Temukan produk berkualitas dengan harga terbaik</p>
+            <button class="hero-btn" onclick="showPage('products')">Belanja Sekarang</button>
+        </div>
+
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Kategori Populer</h2>
+            <div class="category-showcase">
+                <div class="category-box" onclick="showPage('products'); filterProducts('elektronik')">
+                    <div class="category-icon">💻</div>
+                    <h3>Elektronik</h3>
+                </div>
+                <div class="category-box" onclick="showPage('products'); filterProducts('fashion')">
+                    <div class="category-icon">👕</div>
+                    <h3>Fashion</h3>
+                </div>
+                <div class="category-box" onclick="showPage('products'); filterProducts('rumah')">
+                    <div class="category-icon">🏠</div>
+                    <h3>Rumah Tangga</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Produk -->
+    <div id="page-products" class="page">
+        <div class="container">
+            <h1 style="margin-bottom: 2rem; color: #333;">Semua Produk</h1>
+            <div class="category-filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">Semua</button>
+                <button class="filter-btn" onclick="filterProducts('elektronik')">Elektronik</button>
+                <button class="filter-btn" onclick="filterProducts('fashion')">Fashion</button>
+                <button class="filter-btn" onclick="filterProducts('rumah')">Rumah Tangga</button>
+            </div>
+            <div class="products-grid" id="products-grid"></div>
+        </div>
+    </div>
+
+    <!-- Halaman Tentang -->
+    <div id="page-about" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h1>Tentang TokoKu</h1>
+                <p>TokoKu adalah platform e-commerce terpercaya yang menyediakan berbagai produk berkualitas tinggi dengan harga terjangkau.</p>
+                
+                <h2>Visi Kami</h2>
+                <p>Menjadi platform e-commerce nomor satu di Indonesia yang memberikan pengalaman belanja online terbaik bagi semua pelanggan.</p>
+                
+                <h2>Misi Kami</h2>
+                <ul>
+                    <li>Menyediakan produk berkualitas dengan harga kompetitif</li>
+                    <li>Memberikan layanan pelanggan yang responsif dan ramah</li>
+                    <li>Memastikan pengiriman cepat dan aman</li>
+                    <li>Terus berinovasi untuk pengalaman belanja yang lebih baik</li>
+                </ul>
+
+                <h2>Kenapa Memilih TokoKu?</h2>
+                <div class="features">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h3>Produk Original</h3>
+                            <p>100% produk original dan bergaransi resmi</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h3>Pengiriman Cepat</h3>
+                            <p>Pengiriman ke seluruh Indonesia dengan cepat dan aman</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h3>Harga Terbaik</h3>
+                            <p>Harga kompetitif dengan berbagai promo menarik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Kontak -->
+    <div id="page-contact" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h1>Hubungi Kami</h1>
+                <p>Kami siap membantu Anda! Silakan hubungi kami melalui:</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <h3>Alamat</h3>
+                            <p>Jl. Sudirman No. 123, Jakarta 12345, Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <h3>Telepon</h3>
+                            <p>+62 21 1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@tokoku.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">⏰</span>
+                        <div>
+                            <h3>Jam Operasional</h3>
+                            <p>Senin - Jumat: 09.00 - 18.00 WIB<br>Sabtu: 09.00 - 15.00 WIB<br>Minggu: Tutup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 2rem;">Kirim Pesan</h2>
+                <form class="contact-form" onsubmit="return handleContactForm(event)">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Nomor Telepon" required>
+                    <textarea placeholder="Pesan Anda" rows="5" required></textarea>
+                    <button type="submit">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Riwayat Pembelian -->
+    <div id="page-history" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h1>Riwayat Pembelian</h1>
+                <div id="purchase-history"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Keranjang -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p style="text-align: center; color: #999; padding: 2rem;">Keranjang masih kosong</p>
+        </div>
+        <div class="cart-total">
+            Total: Rp <span id="cart-total">0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 TokoKu. Semua hak dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
